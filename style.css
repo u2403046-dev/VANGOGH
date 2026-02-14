@@ -1,0 +1,305 @@
+/* MASTER STYLESHEET: Van Gogh Digital Retrospective
+    Curated by: Anakha Theres
+*/
+
+/* --- 1. GLOBAL VARIABLES & RESET --- */
+:root {
+    --bg-dark: #0a0b10;
+    --bg-card: #0c0e14;
+    --gold: #d4af37;
+    --text-light: #f4f4f4;
+    --text-muted: #a0a0a0;
+    --smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* --- 2. SHARED NAVIGATION (Glassmorphism) --- */
+.glass-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 8%;
+    background: rgba(10, 11, 16, 0.95);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 5px;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: var(--smooth);
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* --- 3. HERO SECTIONS (Index & Technique) --- */
+.hero, .tech-hero {
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #1a2333 0%, #05060a 100%);
+}
+
+.tech-hero {
+    background: linear-gradient(rgba(10, 11, 16, 0.8), rgba(10, 11, 16, 0.8)), url('images/starry-night.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+}
+
+.accent {
+    color: var(--gold);
+    font-style: italic;
+}
+
+/* --- 4. INDEX GALLERY GRID --- */
+.curated-gallery { padding: 100px 8%; }
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 60px;
+    color: var(--gold);
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.art-card {
+    background: var(--bg-card);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: var(--smooth);
+}
+
+.art-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+}
+
+.img-zoom img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    transition: transform 1.2s ease;
+}
+
+.art-card:hover img {
+    transform: scale(1.1);
+}
+
+.art-info { padding: 25px; }
+.art-info h3 { font-family: 'Playfair Display'; color: var(--gold); }
+
+/* --- 5. BIOGRAPHY PAGE (Chapter Layout) --- */
+.bio-hero {
+    height: 70vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('images/field.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+}
+
+.story-container { max-width: 1200px; margin: 0 auto; padding: 100px 5%; }
+
+.chapter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 150px;
+    align-items: center;
+}
+
+.chapter.reverse { direction: rtl; }
+.chapter.reverse .chapter-info { direction: ltr; }
+
+.chapter-num { color: var(--gold); letter-spacing: 5px; text-transform: uppercase; font-size: 0.9rem; }
+
+.chapter-info h2 {
+    font-family: 'Playfair Display';
+    font-size: 3rem;
+    margin: 1rem 0;
+    color: var(--gold);
+}
+
+.chapter-info p { font-size: 1.1rem; color: #ccc; line-height: 1.9; }
+
+.location-tag {
+    margin-top: 2rem;
+    display: inline-block;
+    padding: 5px 15px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.museum-frame { 
+    width: 100%; padding: 15px; background: #0c0e14; 
+    border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 60px rgba(0,0,0,0.5); 
+}
+
+/* --- 6. TECHNIQUE PAGE (Discovery Grid) --- */
+.discovery-grid { padding: 100px 10%; }
+
+.tech-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 120px;
+    align-items: center;
+}
+
+.tech-card.alt { direction: rtl; }
+.tech-card.alt .tech-text { direction: ltr; }
+
+.step { font-family: 'Playfair Display'; color: var(--gold); font-size: 3.5rem; opacity: 0.2; }
+
+.texture-preview {
+    height: 350px;
+    background: #111;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.impasto-bg {
+    background: url('images/field.jpg');
+    background-size: 400%; /* Creates a 'zoomed in' macro paint effect */
+}
+
+/* --- 7. CURATOR PAGE (Contact Form) --- */
+.curator-hero { padding: 150px 10% 100px; min-height: 100vh; }
+
+.curator-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 100px;
+}
+
+.statement {
+    font-family: 'Playfair Display';
+    font-size: 1.8rem;
+    font-style: italic;
+    color: #ccc;
+    margin: 40px 0;
+}
+
+.contact-form-wrapper {
+    background: var(--bg-card);
+    padding: 40px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.pro-form input, .pro-form textarea {
+    width: 100%;
+    padding: 15px;
+    background: #050505;
+    border: 1px solid #222;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.gold-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--gold);
+    border: none;
+    color: #000;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--smooth);
+}
+
+.gold-btn:hover { background: white; }
+
+/* --- 8. SHARED FOOTER --- */
+.museum-footer {
+    padding: 100px 0;
+    text-align: center;
+    background: #020202;
+    border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.designed-by {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+}
+
+.curator-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin: 10px 0;
+}
+
+.footer-divider {
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+/* --- 9. RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+    .chapter, .tech-card, .curator-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    
+    .chapter.reverse { direction: ltr; }
+
+    h1 { font-size: 3.5rem; }
+}
